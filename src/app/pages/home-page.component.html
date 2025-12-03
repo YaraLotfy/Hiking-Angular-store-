@@ -1,0 +1,104 @@
+<section class="hero">
+  <div class="container hero-content">
+    <div>
+      <div class="badge">New season ready</div>
+      <h1>Premium hiking gear for alpine starts and weekend escapes.</h1>
+      <p>Shop curated packs, weatherproof apparel, and navigation essentials backed by field testing.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" routerLink="/products">Shop gear</a>
+        <a class="btn btn-secondary" routerLink="/register">Join the trail crew</a>
+      </div>
+      <div class="hero-meta">
+        <div>
+          <div class="metric">400+ peaks</div>
+          <small>Field-tested kits</small>
+        </div>
+        <div>
+          <div class="metric">48h dispatch</div>
+          <small>Fast shipping on all orders</small>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card surface-card">
+      <h3>Trail bundles</h3>
+      <p>Get pre-curated kits built for alpine missions, thru-hikes, and shoulder season objectives.</p>
+      <ul>
+        <li>✔ Ultralight base weight picks</li>
+        <li>✔ Layering systems by climate</li>
+        <li>✔ Navigation + safety combos</li>
+      </ul>
+      <a routerLink="/products" class="btn btn-primary">Browse bundles</a>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-header">
+    <div>
+      <p class="badge">Featured</p>
+      <h2 class="section-title">Guide-approved picks</h2>
+      <p class="muted">Trusted gear that balances weight, durability, and comfort for long approaches.</p>
+    </div>
+    <a routerLink="/products" class="btn btn-secondary">View all</a>
+  </div>
+  <div class="card-grid" *ngIf="featured$ | async as featured">
+    <article *ngFor="let product of featured" class="surface-card product">
+      <div class="product-meta">
+        <span class="badge">{{ product.category }}</span>
+        <span>⭐ {{ product.rating }}</span>
+      </div>
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.description }}</p>
+      <div class="chips">
+        <span *ngFor="let highlight of product.highlights" class="chip">{{ highlight }}</span>
+      </div>
+      <div class="product-footer">
+        <div>
+          <div class="price">${{ product.price }}</div>
+          <small>{{ product.stock }} in stock</small>
+        </div>
+        <a class="btn btn-primary" [routerLink]="['/products', product.id]">View</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-header">
+    <div>
+      <p class="badge">Fresh drops</p>
+      <h2 class="section-title">New arrivals</h2>
+      <p class="muted">Built for shoulder-season missions and wet-weather reliability.</p>
+    </div>
+  </div>
+  <div class="card-grid" *ngIf="newArrivals$ | async as arrivals">
+    <article *ngFor="let product of arrivals" class="surface-card product compact">
+      <h4>{{ product.name }}</h4>
+      <p>{{ product.description }}</p>
+      <div class="product-footer">
+        <div class="price">${{ product.price }}</div>
+        <a class="btn btn-secondary" [routerLink]="['/products', product.id]">Details</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-header">
+    <div>
+      <p class="badge">Community favorites</p>
+      <h2 class="section-title">Top rated gear</h2>
+    </div>
+  </div>
+  <div class="card-grid" *ngIf="topRated$ | async as topRated">
+    <article *ngFor="let product of topRated" class="surface-card product compact">
+      <div class="product-meta">
+        <span>⭐ {{ product.rating }}</span>
+        <span class="muted">{{ product.category }}</span>
+      </div>
+      <h4>{{ product.name }}</h4>
+      <div class="price">${{ product.price }}</div>
+      <a class="btn btn-secondary" [routerLink]="['/products', product.id]">View</a>
+    </article>
+  </div>
+</section>
