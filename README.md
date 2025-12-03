@@ -19,7 +19,7 @@ A single-page Angular storefront for hiking gear featuring a mock API, authentic
    ```bash
    npm install
    ```
-2. Start the development server
+2. Start the development server (binds to 0.0.0.0 for containers/VMs)
    ```bash
    npm start
    ```
