@@ -1,0 +1,23 @@
+<section class="container section">
+  <div class="surface-card account">
+    <div>
+      <p class="badge">Account</p>
+      <h2 class="section-title">Welcome, {{ auth.user()?.name }}</h2>
+      <p class="muted">Manage your saved cart and quick links.</p>
+      <div class="stack">
+        <div class="row">
+          <span>Email</span>
+          <strong>{{ auth.user()?.email }}</strong>
+        </div>
+        <div class="row">
+          <span>Items in cart</span>
+          <strong>{{ cart.items().length }}</strong>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" routerLink="/cart">Go to cart</a>
+        <a class="btn btn-secondary" routerLink="/products">Shop more gear</a>
+      </div>
+    </div>
+  </div>
+</section>

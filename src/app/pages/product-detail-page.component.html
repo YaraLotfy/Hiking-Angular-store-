@@ -1,0 +1,25 @@
+<section class="container section" *ngIf="product as item">
+  <div class="detail surface-card">
+    <div>
+      <p class="badge">{{ item.category }}</p>
+      <h1>{{ item.name }}</h1>
+      <p class="muted">{{ item.description }}</p>
+      <div class="price-row">
+        <div class="price">${{ item.price }}</div>
+        <span>⭐ {{ item.rating }}</span>
+      </div>
+      <div class="chips">
+        <span class="chip" *ngFor="let highlight of item.highlights">{{ highlight }}</span>
+      </div>
+      <p class="stock">{{ item.stock }} units ready to ship</p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" (click)="addToCart()">Add to cart</button>
+        <a class="btn btn-secondary" routerLink="/products">Back to gear</a>
+      </div>
+    </div>
+    <div class="gallery">
+      <div class="image" aria-label="Product imagery placeholder">{{ item.name.charAt(0) }}</div>
+      <small class="muted">Imagery placeholder. Add your photos into <code>src/assets</code>.</small>
+    </div>
+  </div>
+</section>

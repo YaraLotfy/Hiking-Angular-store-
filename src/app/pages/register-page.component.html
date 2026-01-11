@@ -1,0 +1,24 @@
+<section class="auth container section">
+  <div class="surface-card auth-card">
+    <p class="badge">Trail crew</p>
+    <h2 class="section-title">Create account</h2>
+    <p class="muted">Register to save your cart, track orders, and access community tips.</p>
+    <form (ngSubmit)="submit()" #form="ngForm">
+      <div>
+        <label for="name">Full name</label>
+        <input id="name" name="name" [(ngModel)]="name" required />
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" [(ngModel)]="email" required />
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input id="password" name="password" [(ngModel)]="password" type="password" minlength="8" required />
+      </div>
+      <div *ngIf="error" class="alert">{{ error }}</div>
+      <button class="btn btn-primary" type="submit" [disabled]="form.invalid">Register</button>
+      <p class="muted">Have an account? <a routerLink="/login">Login</a></p>
+    </form>
+  </div>
+</section>

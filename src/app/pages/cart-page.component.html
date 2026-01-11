@@ -1,0 +1,50 @@
+<section class="container section">
+  <div class="section-header">
+    <div>
+      <p class="badge">Your gear</p>
+      <h2 class="section-title">Checkout</h2>
+      <p class="muted">Adjust quantities and review your kit before heading out.</p>
+    </div>
+    <a routerLink="/products" class="btn btn-secondary">Continue shopping</a>
+  </div>
+
+  <div class="surface-card" *ngIf="cart.items().length; else empty">
+    <div class="cart-grid">
+      <div *ngFor="let item of cart.items(); let i = index" class="cart-row">
+        <div>
+          <div class="title">{{ item.product.name }}</div>
+          <div class="muted">${{ item.product.price }} • {{ item.product.category }}</div>
+          <div class="chips">
+            <span class="chip" *ngFor="let highlight of item.product.highlights">{{ highlight }}</span>
+          </div>
+        </div>
+        <div class="row-actions">
+          <label>
+            Qty
+            <input type="number" min="1" [ngModel]="item.quantity" (ngModelChange)="cart.updateQuantity(item.product.id, $event)" />
+          </label>
+          <div class="price">${{ item.product.price * item.quantity }}</div>
+          <button class="btn btn-secondary" type="button" (click)="cart.remove(item.product.id)">Remove</button>
+        </div>
+      </div>
+    </div>
+    <div class="summary">
+      <div>
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span class="price">${{ cart.total() }}</span>
+        </div>
+        <p class="muted">Shipping calculated at checkout.</p>
+      </div>
+      <button class="btn btn-primary" type="button">Place order</button>
+    </div>
+  </div>
+
+  <ng-template #empty>
+    <div class="surface-card empty">
+      <h3>Your cart is empty</h3>
+      <p class="muted">Add gear to build your kit.</p>
+      <a class="btn btn-primary" routerLink="/products">Shop gear</a>
+    </div>
+  </ng-template>
+</section>

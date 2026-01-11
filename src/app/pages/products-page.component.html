@@ -1,0 +1,45 @@
+<section class="container section">
+  <div class="section-header">
+    <div>
+      <p class="badge">Shop gear</p>
+      <h2 class="section-title">Dial in your kit</h2>
+      <p class="muted">Filter by category and search to find the perfect piece of gear.</p>
+    </div>
+    <a class="btn btn-secondary" routerLink="/cart">View cart</a>
+  </div>
+  <div class="filters surface-card">
+    <div class="filter">
+      <label for="search">Search</label>
+      <input id="search" type="text" [(ngModel)]="searchTerm" (input)="filter()" placeholder="Tents, packs, GPS..." />
+    </div>
+    <div class="filter">
+      <label for="category">Category</label>
+      <select id="category" [(ngModel)]="selectedCategory" (change)="filter()">
+        <option *ngFor="let category of categories" [value]="category">{{ category | titlecase }}</option>
+      </select>
+    </div>
+  </div>
+  <div class="card-grid">
+    <article *ngFor="let product of filtered" class="surface-card product">
+      <div class="product-meta">
+        <span class="badge">{{ product.category }}</span>
+        <span>⭐ {{ product.rating }}</span>
+      </div>
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.description }}</p>
+      <div class="chips">
+        <span class="chip" *ngFor="let highlight of product.highlights">{{ highlight }}</span>
+      </div>
+      <div class="product-footer">
+        <div>
+          <div class="price">${{ product.price }}</div>
+          <small>{{ product.stock }} in stock</small>
+        </div>
+        <div class="actions">
+          <a class="btn btn-secondary" [routerLink]="['/products', product.id]">Details</a>
+          <button class="btn btn-primary" type="button" (click)="addToCart(product)">Add</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

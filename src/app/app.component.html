@@ -1,0 +1,45 @@
+<header class="navbar">
+  <div class="container nav-content">
+    <a class="brand" routerLink="/">
+      <span class="brand-mark">H</span>
+      <div>
+        <div class="brand-title">Hiking Store</div>
+        <div class="brand-sub">Gear for every summit</div>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/products" routerLinkActive="active">Shop</a>
+      <a routerLink="/cart" routerLinkActive="active">Cart <span class="pill" *ngIf="cartCount()">{{ cartCount() }}</span></a>
+    </nav>
+    <div class="nav-actions">
+      <ng-container *ngIf="auth.user(); else guest">
+        <span class="user-pill">👋 {{ auth.user()?.name }}</span>
+        <a routerLink="/account" class="btn btn-secondary">Account</a>
+        <button class="btn btn-primary" type="button" (click)="auth.logout()">Logout</button>
+      </ng-container>
+      <ng-template #guest>
+        <a class="btn btn-secondary" routerLink="/login">Login</a>
+        <a class="btn btn-primary" routerLink="/register">Create account</a>
+      </ng-template>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <div>
+      <div class="brand-title">Hiking Store</div>
+      <p>Curated packs, apparel, and navigation essentials to keep you exploring longer.</p>
+    </div>
+    <div class="footer-links">
+      <a routerLink="/products">Shop gear</a>
+      <a routerLink="/account">Account</a>
+      <a routerLink="/login">Login</a>
+    </div>
+  </div>
+</footer>
